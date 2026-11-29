@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - Tugas Informatika</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: white !important;
+            }
+            .cv-container {
+                box-shadow: none !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="py-8 px-4 sm:px-6 lg:px-8">
+
+    <!-- Tombol Aksi (Print/Cetak & Petunjuk) -->
+    <div class="max-w-5xl mx-auto mb-6 flex flex-wrap justify-between items-center gap-4 no-print">
+        <div class="text-sm text-gray-600 bg-blue-50 border border-blue-200 p-3 rounded-lg flex items-center gap-2">
+            <i class="fas fa-info-circle text-blue-500"></i>
+            <span><strong>Tips:</strong> Klik tombol "Ganti Foto" untuk mengunggah foto formal Anda sendiri.</span>
+        </div>
+        <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-5 rounded-lg transition duration-200 shadow-md flex items-center gap-2">
+            <i class="fas fa-print"></i> Cetak / Simpan PDF
+        </button>
+    </div>
+
+    <!-- Main CV Container -->
+    <div class="cv-container max-w-5xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-all">
+        
+        <!-- SIDEBAR KIRI: Profil & Informasi Pribadi -->
+        <aside class="md:col-span-4 bg-slate-900 text-white p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+                <!-- Foto Formal Profil -->
+                <div class="relative group w-44 h-56 mx-auto mb-6 rounded-xl overflow-hidden shadow-lg border-2 border-slate-700 bg-slate-800">
+                    <img id="profile-img" src="https://placehold.co/400x500/800000/ffffff?text=Foto+Formal" alt="Foto Formal" class="w-full h-full object-cover">
+                    <label for="upload-photo" class="absolute inset-0 bg-black/60 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex flex-col items-center justify-center cursor-pointer no-print">
+                        <i class="fas fa-camera text-2xl mb-1"></i>
+                        <span class="text-xs font-medium">Ganti Foto</span>
+                    </label>
+                    <input type="file" id="upload-photo" class="hidden" accept="image/*" onchange="previewImage(event)">
+                </div>
+
+                <!-- Nama -->
+                <div class="text-center mb-6">
+                    <h1 class="text-2xl font-bold text-white tracking-wide">NAMA LENGKAP</h1>
+                    <p class="text-blue-400 font-medium text-sm mt-1">Siswa / Pelajar</p>
+                </div>
+
+                <hr class="border-slate-800 my-6">
+
+                <!-- Informasi Diri (Sesuai Ketentuan Tugas) -->
+                <div class="space-y-4 text-sm">
+                    <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Biodata Diri</h2>
+                    
+                    <!-- Umur -->
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 shrink-0">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">Umur</p>
+                            <p class="font-medium text-slate-200">17 Tahun</p>
+                        </div>
+                    </div>
+
+                    <!-- Tanggal Lahir -->
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 shrink-0">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">Tanggal Lahir</p>
+                            <p class="font-medium text-slate-200">03 Juli 2009</p>
+                        </div>
+                    </div>
+
+                    <!-- Alamat -->
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400 shrink-0">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-400">Alamat</p>
+                            <p class="font-medium text-slate-200">Kp. Cigebar, Desa Bojongsari, Kec. Bojongsoang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-slate-800 my-6">
+
+                <!-- Kontak -->
+                <div class="space-y-3 text-sm">
+                    <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Kontak</h2>
+                    <div class="flex items-center gap-3 text-slate-300">
+                        <i class="fas fa-envelope text-blue-400 w-5"></i>
+                        <span>email@example.com</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-slate-300">
+                        <i class="fas fa-phone text-blue-400 w-5"></i>
+                        <span>+62 812-3456-7890</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Task Info -->
+            <div class="mt-8 pt-4 border-t border-slate-800 text-xs text-slate-500 text-center">
+                Tugas Informatika &copy; 2026
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA KANAN: Pengalaman, Keahlian, & Hobby -->
+        <main class="md:col-span-8 p-6 sm:p-10 flex flex-col justify-between space-y-8">
+            <div>
+                <!-- Header / Deskripsi Singkat -->
+                <section class="mb-8">
+                    <h2 class="text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 inline-block">Profil Singkat</h2>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        Saya adalah seorang siswa yang aktif, berdedikasi tinggi, serta memiliki ketertarikan kuat dalam bidang teknologi informasi dan organisasi. Selalu bersemangat untuk mempelajari hal baru dan berkontribusi secara positif dalam kegiatan tim.
+                    </p>
+                </section>
+
+                <!-- Keahlian / Skills -->
+                <section class="mb-8">
+                    <h2 class="text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 inline-block mb-4">Keahlian (Skills)</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                            <div class="flex justify-between mb-1 text-sm font-medium text-slate-700">
+                                <span>Pemrograman Web (HTML & CSS)</span>
+                                <span class="text-blue-600">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                            <div class="flex justify-between mb-1 text-sm font-medium text-slate-700">
+                                <span>Microsoft Office / Google Docs</span>
+                                <span class="text-blue-600">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                            <div class="flex justify-between mb-1 text-sm font-medium text-slate-700">
+                                <span>Kerja Sama Tim & Komunikasi</span>
+                                <span class="text-blue-600">88%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+                            <div class="flex justify-between mb-1 text-sm font-medium text-slate-700">
+                                <span>Public Speaking</span>
+                                <span class="text-blue-600">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pengalaman Berorganisasi / Ekstrakurikuler -->
+                <section class="mb-8">
+                    <h2 class="text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 inline-block mb-4">Pengalaman Organisasi & Ekstrakurikuler</h2>
+                    <div class="space-y-4">
+                        <!-- Item Organisasi 1 -->
+                        <div class="border-l-4 border-blue-600 pl-4 py-1 hover:bg-slate-50 transition rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-slate-800">Pengurus OSIS - Divisi IT & Humas</h3>
+                                <span class="text-xs bg-blue-100 text-blue-700 px-2.5 py-0.5 rounded-full font-medium">2023 - Sekarang</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1">Mengelola publikasi media sosial sekolah serta membantu teknis pelaksanaan kegiatan pentas seni dan acara sekolah.</p>
+                        </div>
+
+                        <!-- Item Organisasi 2 -->
+                        <div class="border-l-4 border-slate-300 pl-4 py-1 hover:bg-slate-50 transition rounded-r-lg">
+                            <div class="flex justify-between items-start">
+                                <h3 class="font-bold text-slate-800">Anggota Ekstrakurikuler Computer Club</h3>
+                                <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full font-medium">2022 - 2023</span>
+                            </div>
+                            <p class="text-sm text-slate-600 mt-1">Mengikuti pelatihan pemrograman dasar web, merakit komputer, serta mengikuti kompetisi desain grafis tingkat kota.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hobby / Hobi -->
+                <section>
+                    <h2 class="text-xl font-bold text-slate-800 border-b-2 border-blue-600 pb-2 inline-block mb-4">Hobi / Minat</h2>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2">
+                            <i class="fas fa-laptop-code text-blue-500"></i> Coding & Web Design
+                        </span>
+                        <span class="bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2">
+                            <i class="fas fa-book text-blue-500"></i> Membaca Buku
+                        </span>
+                        <span class="bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2">
+                            <i class="fas fa-gamepad text-blue-500"></i> Bermain Game Strategy
+                        </span>
+                        <span class="bg-slate-100 text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2">
+                            <i class="fas fa-camera text-blue-500"></i> Fotografi
+                        </span>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- JavaScript untuk Pratinjau Upload Foto -->
+    <script>
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('profile-img');
+                output.src = reader.result;
+            };
+            if(event.target.files[0]) {
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
